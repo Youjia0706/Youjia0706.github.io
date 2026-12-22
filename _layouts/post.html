@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant-TW" class="no-js" data-light="day" data-season="spring">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  {% include bar.html %}
+  <main id="main">
+    <header class="cover">
+      <div class="column">
+        <p class="cover__meta"><time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%Y-%m-%d" }}</time>{% for tag in page.tags %} <span class="tag">{{ tag | escape }}</span>{% endfor %}</p>
+        <h1>{{ page.title | escape }}</h1>
+        <p>{{ page.description | escape }}</p>
+      </div>
+    </header>
+    <article class="sheet">
+      <div class="column prose">
+        {{ content }}
+      </div>
+      <nav class="column next" aria-label="上一篇和下一篇">
+        {% if page.previous %}<a href="{{ page.previous.url }}"><span>上一篇</span>{{ page.previous.title | escape }}</a>{% endif %}
+        {% if page.next %}<a href="{{ page.next.url }}"><span>下一篇</span>{{ page.next.title | escape }}</a>{% endif %}
+        <a href="/#posts"><span>回到島上</span>全部文章</a>
+      </nav>
+    </article>
+  </main>
+  {% include foot.html %}
+</body>
+</html>

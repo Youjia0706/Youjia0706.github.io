@@ -1,239 +1,194 @@
-<!DOCTYPE html><html lang="zh-TW" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>J03Y's blog</title><meta name="author" content="J03Y"><meta name="copyright" content="J03Y"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="這都是可以討論的">
-<meta property="og:type" content="website">
-<meta property="og:title" content="J03Y&#39;s blog">
-<meta property="og:url" content="https://youjia0706.github.io/index.html">
-<meta property="og:site_name" content="J03Y&#39;s blog">
-<meta property="og:description" content="這都是可以討論的">
-<meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://youjia0706.github.io/img/joey.png">
-<meta property="article:author" content="J03Y">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://youjia0706.github.io/img/joey.png"><script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "J03Y's blog",
-  "url": "https://youjia0706.github.io/"
-}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://youjia0706.github.io/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        if (!ttl) return
-        const expiry = Date.now() + ttl * 86400000
-        localStorage.setItem(key, JSON.stringify({ value, expiry }))
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return undefined
-        const { value, expiry } = JSON.parse(itemStr)
-        if (Date.now() > expiry) {
-          localStorage.removeItem(key)
-          return undefined
-        }
-        return value
-      }
-    }
+---
+island: true
+redirect_from: [/archives/, /archives/2024/, /archives/2024/05/, /archives/2025/, /archives/2025/06/, /archives/2025/08/, /categories/, /categories/工具/, /categories/區塊鏈/, /tags/, /tags/tools/, /tags/區塊鏈/, /tags/技術筆記/, /tags/Hyperledger-Fabric/]
+---
+<!doctype html>
+<html lang="zh-Hant-TW" class="no-js" data-fx="on" data-light="day" data-season="spring">
+<head>
+  {% include head.html %}
+  <script type="module" src="/assets/js/main.js"></script>
+</head>
+<body>
+  <!-- 3D 小島：assets/js/island/。沒有 3D 的時候，每一站改放 img/places/ 裡的圖 -->
+  <canvas class="island" data-island aria-hidden="true"></canvas>
 
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
-        script.onload = script.onreadystatechange = () => {
-          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
-        }
-        script.onerror = reject
-        document.head.appendChild(script)
-      }),
-      getCSS: (url, id) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onload = link.onreadystatechange = () => {
-          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
-        }
-        link.onerror = reject
-        document.head.appendChild(link)
-      }),
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
-  
-      
-      const activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
+  {% include bar.html %}
 
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
-
-      const theme = saveToLocal.get('theme')
-    
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
-        
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
-    
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-  
-    })()
-  </script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: undefined,
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
-  copy: {
-    success: '複製成功',
-    error: '複製失敗',
-    noSupport: '瀏覽器不支援'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '剛剛',
-    min: '分鐘前',
-    hour: '小時前',
-    day: '天前',
-    month: '個月前'
-  },
-  copyright: undefined,
-  lightbox: 'null',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
-    buttonText: '載入更多'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'J03Y\'s blog',
-  isHighlightShrink: false,
-  isToc: false,
-  pageType: 'home'
-}</script><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/joey.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/"><div class="headline">標籤</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">分類</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user-secret"></i><span> About</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background-image: url(/img/hedgehog.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">J03Y's blog</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user-secret"></i><span> About</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="site-info"><h1 id="site-title">J03Y's blog</h1><div id="site-subtitle"><span id="subtitle"></span></div><div id="site_social_icons"><a class="social-icon" href="https://github.com/Youjia0706" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="/m11309302@mail.ntust.edu.tw" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.instagram.com/jiayou_0706/" target="_blank" title="Instagram"><i class="fab fa-instagram" style="color: #E1306C;"></i></a><a class="social-icon" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" title="YouTube"><i class="fab fa-youtube" style="color: #FF0000;"></i></a></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/08/07/uvCommand/" title="uv &amp; pip 指令對照表">uv &amp; pip 指令對照表</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">發表於</span><time datetime="2025-08-07T12:00:00.000Z" title="發表於 2025-08-07 20:00:00">2025-08-07</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%B7%A5%E5%85%B7/">工具</a></span></div><div class="content">pip 跟 uv 指令的比對整理</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/06/26/Hyperledger_test-network%E6%AA%94%E6%A1%88%E8%AA%AA%E6%98%8E/" title="Hyperledger test-network 檔案說明">Hyperledger test-network 檔案說明</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">發表於</span><time datetime="2025-06-26T07:00:00.000Z" title="發表於 2025-06-26 15:00:00">2025-06-26</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%8D%80%E5%A1%8A%E9%8F%88/">區塊鏈</a></span></div><div class="content">從環境建置到智能合約部署，操作 Hyperledger Fabric 官方 Sample 範例，並紀錄常用指令</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/06/25/Hyperledger_Fabric%E5%85%A5%E9%96%80/" title="Hyperledger Fabric 入門">Hyperledger Fabric 入門</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">發表於</span><time datetime="2025-06-25T08:56:49.000Z" title="發表於 2025-06-25 16:56:49">2025-06-25</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%8D%80%E5%A1%8A%E9%8F%88/">區塊鏈</a></span></div><div class="content">從環境建置到智能合約部署，操作 Hyperledger Fabric 官方 Sample 範例，並紀錄常用指令</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2024/05/14/ReverseTools/" title="Reverse tools cheatsheet">Reverse tools cheatsheet</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">發表於</span><time datetime="2024-05-14T12:00:00.000Z" title="發表於 2024-05-14 20:00:00">2024-05-14</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%B7%A5%E5%85%B7/">工具</a></span></div><div class="content">常用逆向工程工具（IDA、GDB、x64dbg、WinDbg）指令與快捷鍵整理</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2024/05/13/Git/" title="Git 常用指令">Git 常用指令</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">發表於</span><time datetime="2024-05-13T12:00:00.000Z" title="發表於 2024-05-13 20:00:00">2024-05-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%B7%A5%E5%85%B7/">工具</a></span></div><div class="content">常用 Git 指令，初始化、基本操作、分支管理、遠端同步</div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/joey.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">J03Y</div><div class="author-info-description">這都是可以討論的</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/"><div class="headline">標籤</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">分類</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Youjia0706"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Youjia0706" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="/m11309302@mail.ntust.edu.tw" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.instagram.com/jiayou_0706/" target="_blank" title="Instagram"><i class="fab fa-instagram" style="color: #E1306C;"></i></a><a class="social-icon" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" title="YouTube"><i class="fab fa-youtube" style="color: #FF0000;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">這都是可以討論的</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/08/07/uvCommand/" title="uv &amp; pip 指令對照表">uv &amp; pip 指令對照表</a><time datetime="2025-08-07T12:00:00.000Z" title="發表於 2025-08-07 20:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/06/26/Hyperledger_test-network%E6%AA%94%E6%A1%88%E8%AA%AA%E6%98%8E/" title="Hyperledger test-network 檔案說明">Hyperledger test-network 檔案說明</a><time datetime="2025-06-26T07:00:00.000Z" title="發表於 2025-06-26 15:00:00">2025-06-26</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/06/25/Hyperledger_Fabric%E5%85%A5%E9%96%80/" title="Hyperledger Fabric 入門">Hyperledger Fabric 入門</a><time datetime="2025-06-25T08:56:49.000Z" title="發表於 2025-06-25 16:56:49">2025-06-25</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/05/14/ReverseTools/" title="Reverse tools cheatsheet">Reverse tools cheatsheet</a><time datetime="2024-05-14T12:00:00.000Z" title="發表於 2024-05-14 20:00:00">2024-05-14</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/05/13/Git/" title="Git 常用指令">Git 常用指令</a><time datetime="2024-05-13T12:00:00.000Z" title="發表於 2024-05-13 20:00:00">2024-05-13</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
-            <i class="fas fa-folder-open"></i>
-            <span>分類</span>
-            
-          </div>
-          <ul class="card-category-list" id="aside-cat-list">
-            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%8D%80%E5%A1%8A%E9%8F%88/"><span class="card-category-list-name">區塊鏈</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%B7%A5%E5%85%B7/"><span class="card-category-list-name">工具</span><span class="card-category-list-count">3</span></a></li>
-          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>標籤</span></div><div class="card-tag-cloud"><a href="/tags/%E6%8A%80%E8%A1%93%E7%AD%86%E8%A8%98/" style="font-size: 1.1em; color: #999">技術筆記</a> <a href="/tags/%E5%8D%80%E5%A1%8A%E9%8F%88/" style="font-size: 1.1em; color: #999">區塊鏈</a> <a href="/tags/tools/" style="font-size: 1.5em; color: #99a9bf">tools</a> <a href="/tags/Hyperledger-Fabric/" style="font-size: 1.1em; color: #999">Hyperledger Fabric</a></div></div><div class="card-widget card-archives">
-    <div class="item-headline">
-      <i class="fas fa-archive"></i>
-      <span>歸檔</span>
-      
+  <!-- 時間和季節：平常跟著台灣現在的時間走 -->
+  <div class="plate sky-panel" id="sky-panel" popover>
+    <h2 class="sky-panel__title">島上的時間</h2>
+    <p data-sky-note>現在跟台灣同步。</p>
+    <label class="sky-panel__row" for="hour">幾點</label>
+    <input class="slider" id="hour" type="range" min="0" max="23.75" step="0.25" value="12" data-hour>
+    <fieldset class="seasons">
+      <legend>季節</legend>
+      <button type="button" data-season-set="spring" aria-pressed="false">春</button>
+      <button type="button" data-season-set="summer" aria-pressed="false">夏</button>
+      <button type="button" data-season-set="autumn" aria-pressed="false">秋</button>
+      <button type="button" data-season-set="winter" aria-pressed="false">冬</button>
+    </fieldset>
+    <div class="sky-panel__foot">
+      <button class="link" type="button" data-sky-live>回到現在</button>
+      <button class="link" type="button" data-fx-toggle>關掉 3D</button>
     </div>
-  
-    <ul class="card-archive-list">
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2025/08/">
-            <span class="card-archive-list-date">
-              八月 2025
-            </span>
-            <span class="card-archive-list-count">1</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2025/06/">
-            <span class="card-archive-list-date">
-              六月 2025
-            </span>
-            <span class="card-archive-list-count">2</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2024/05/">
-            <span class="card-archive-list-date">
-              五月 2024
-            </span>
-            <span class="card-archive-list-count">2</span>
-          </a>
-        </li>
-      
-    </ul>
-  </div></div></div></main><footer id="footer" style="background-image: url(/img/hedgehog.jpg);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 By J03Y</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主題 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.4.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日夜模式切換"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="單欄和雙欄切換"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="設定"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到頂端"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><div class="js-pjax"><script>window.typedJSFn = {
-  init: str => {
-    window.typed = new Typed('#subtitle', Object.assign({
-      strings: str,
-      startDelay: 300,
-      typeSpeed: 150,
-      loop: true,
-      backSpeed: 50,
-    }, null))
-  },
-  run: subtitleType => {
-    if (true) {
-      if (typeof Typed === 'function') {
-        subtitleType()
-      } else {
-        btf.getScript('https://cdn.jsdelivr.net/npm/typed.js/dist/typed.umd.min.js').then(subtitleType)
-      }
-    } else {
-      subtitleType()
-    }
-  },
-  processSubtitle: (content, extraContents = []) => {
-    if (true) {
-      const sub = ["Welcome to my blog!","Hello!!"].slice()
+  </div>
 
-      if (extraContents.length > 0) {
-        sub.unshift(...extraContents)
-      }
+  <main id="main">
+    <section class="stop stop--hero" id="top" data-stop="hero" aria-labelledby="hero-title">
+      <div class="stop__text">
+        <h1 class="hero__title" id="hero-title">J03Y's<br>blog</h1>
+        <p class="hero__lead">這都是可以討論的。Git、逆向工程、區塊鏈和 Python 工具的筆記都放在這座小島上，往下捲，刺蝟會帶你逛一圈。</p>
+        <p class="actions">
+          <a class="btn" href="#uv">開始逛</a>
+          <a class="link" href="#posts">直接看文章</a>
+        </p>
+        <p class="hero__loading needs-3d" data-loading role="status">正在蓋小島</p>
+      </div>
+      <img class="stop__still" src="/img/places/hero.webp" width="1200" height="800" loading="lazy" decoding="async" alt="海上的方塊小島，島上有燈塔、螢幕、紅瓦老房子、高架電車和貨櫃碼頭，後面立著 J03Y 四個大字">
+    </section>
 
-      if (typeof content === 'string') {
-        sub.unshift(content)
-      } else if (Array.isArray(content)) {
-        sub.unshift(...content)
-      }
+    <section class="stop" id="uv" data-stop="uv" aria-labelledby="uv-title">
+      <div class="stop__text">
+        <h2 id="uv-title">uv 和 pip</h2>
+        <p>建虛擬環境、裝套件、匯出清單，九個常用動作的 pip 和 uv 指令，左右對照著看。</p>
+        <p class="actions"><a class="btn" href="/2025/08/07/uvCommand/">看對照表</a></p>
+      </div>
+      <img class="stop__still" src="/img/places/uv.webp" width="960" height="720" loading="lazy" decoding="async" alt="包裹倉庫前面，蝸牛背著箱子慢慢走，旁邊的火箭準備升空">
+    </section>
 
-      sub.length > 0 && typedJSFn.init(sub)
-    } else {
-      document.getElementById('subtitle').textContent = typeof content === 'string' ? content :
-        (Array.isArray(content) && content.length > 0 ? content[0] : '')
-    }
-  }
-}
-btf.addGlobalFn('pjaxSendOnce', () => { typed.destroy() }, 'typedDestroy')
-</script><script>function subtitleType () {
-  typedJSFn.processSubtitle(["Welcome to my blog!","Hello!!"])
-}
-typedJSFn.run(subtitleType)</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
+    <section class="stop" id="git" data-stop="git" aria-labelledby="git-title">
+      <div class="stop__text">
+        <h2 id="git-title">Git 常用指令</h2>
+        <p>初始化、基本操作、分支、遠端同步，照用到的順序排好。最後有一份把專案傳上 GitHub 的流程。</p>
+        <p class="actions"><a class="btn" href="/2024/05/13/Git/">看指令</a></p>
+      </div>
+      <img class="stop__still" src="/img/places/git.webp" width="960" height="720" loading="lazy" decoding="async" alt="一棵用分支長成的樹，每顆發亮的球是一個 commit，樹頂掛著 HEAD 的牌子">
+    </section>
+
+    <section class="stop" id="reverse" data-stop="reverse" aria-labelledby="reverse-title">
+      <div class="stop__text">
+        <h2 id="reverse-title">逆向工具小抄</h2>
+        <p>靜態分析用 IDA，動態分析用 GDB、x64dbg 和 WinDbg。常用的快捷鍵和指令都在這一頁。</p>
+        <p class="actions"><a class="btn" href="/2024/05/14/ReverseTools/">看小抄</a></p>
+      </div>
+      <img class="stop__still" src="/img/places/reverse.webp" width="960" height="720" loading="lazy" decoding="async" alt="大螢幕上跑著組合語言和流程圖，地板是電路板，旁邊立著放大鏡">
+    </section>
+
+    <section class="stop" id="fabric" data-stop="fabric" aria-labelledby="fabric-title">
+      <div class="stop__text">
+        <h2 id="fabric-title">Hyperledger Fabric</h2>
+        <p>用官方的範例網路，從裝環境一路做到部署智能合約、寫進第一筆資產。</p>
+        <ul class="floors">
+          <li><a href="/2025/06/25/Hyperledger_Fabric入門/">從頭跑一次</a><span>環境、啟動網路、部署、呼叫合約</span></li>
+          <li><a href="/2025/06/26/Hyperledger_test-network檔案說明/">test-network 檔案說明</a><span>資料夾裡每個檔案是做什麼的</span></li>
+        </ul>
+      </div>
+      <img class="stop__still" src="/img/places/fabric.webp" width="960" height="720" loading="lazy" decoding="async" alt="貨櫃碼頭上，起重機把發光的區塊一塊一塊接成鏈">
+    </section>
+
+    <section class="index" id="posts" data-solid aria-labelledby="posts-title">
+      <div class="wrap">
+        <header class="index__head">
+          <h2 id="posts-title">全部文章</h2>
+        </header>
+        <ul class="repos">
+          {% for post in site.posts %}<li class="repo">
+            <h3><a href="{{ post.url }}">{{ post.title | escape }}</a></h3>
+            <p>{{ post.description | escape }}</p>
+            <p class="repo__meta"><time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%Y-%m-%d" }}</time>{% for tag in post.tags %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="stop" id="camp" data-stop="camp" aria-labelledby="camp-title">
+      <div class="stop__text">
+        <h2 id="camp-title">資安營地</h2>
+        <p>從澎湖的 AIS3 體驗營開始，一年往山上走一段。</p>
+        <ul class="log">
+          <li><b>2022</b><span>AIS3 CLUB 澎湖資安體驗營</span></li>
+          <li><b>2023</b><span>AIS3 暑期課程，情資運用及惡意程式分析組</span></li>
+          <li><b>2023</b><span>AIS3 好厲駭培訓學員，第八屆起連續三屆</span></li>
+          <li><b>2024</b><span>離島盃資安競賽，高中組學科出題</span></li>
+          <li><b>2024</b><span>AIS3 暑期課程，跨域資訊安全組</span></li>
+        </ul>
+      </div>
+      <img class="stop__still" src="/img/places/camp.webp" width="960" height="720" loading="lazy" decoding="async" alt="玄武岩柱堆成的小山，山頂插著紅旗，山腳有兩頂帳篷和營火">
+    </section>
+
+    <section class="stop" id="work" data-stop="work" aria-labelledby="work-title">
+      <div class="stop__text">
+        <h2 id="work-title">工作經歷</h2>
+        <ul class="log">
+          <li><b>2025</b><span>臺科大電子計算機中心，TA</span></li>
+          <li><b>2025</b><span>臺科大，Java 程式語言助教</span></li>
+          <li><b>2024</b><span>微智安聯，技術研發部實習生</span></li>
+          <li><b>2023</b><span>臺北捷運資訊處網路組，實習生</span></li>
+          <li><b>2020</b><span>教育部數位學伴，數學、英文大學伴</span></li>
+        </ul>
+        <p class="actions"><a class="link" href="/about/">完整的學經歷</a></p>
+      </div>
+      <img class="stop__still" src="/img/places/work.webp" width="960" height="720" loading="lazy" decoding="async" alt="高架車站停著一列電車，底下是一排機櫃">
+    </section>
+
+    <section class="stop stop--awards" id="awards" data-stop="awards awardsEnd" aria-labelledby="awards-title">
+      <div class="stop__text">
+        <h2 id="awards-title">獎項</h2>
+        <p>一個獎，一盞燈。沒寫單位的都是澎科大的。</p>
+        <!-- 加一個獎就加一行，再把 assets/js/island/world.js 的 AWARD_COUNT 加一 -->
+        <ol class="awards" data-awards>
+          <li><b>2020</b><span>資工系班排，109 上</span><em>第一名</em></li>
+          <li><b>2021</b><span>資工系班排，109 下</span><em>第一名</em></li>
+          <li><b>2021</b><span>資工系班排，110 上</span><em>第三名</em></li>
+          <li><b>2022</b><span>資工系班排，110 下</span><em>第二名</em></li>
+          <li><b>2023</b><span>AIS3 暑期課程</span><em>最佳專題獎</em></li>
+          <li><b>2024</b><span>資工系班排，112 下</span><em>第二名</em></li>
+          <li><b>2024</b><span>FinTech 營隊攻防演練</span><em>第二名</em></li>
+          <li><b>大學</b><span>資工系歷年總成績</span><em>第一名</em></li>
+          <li><b>大學</b><span>智育獎</span><em>第二名</em></li>
+          <li><b>大學</b><span>德育獎</span><em>第二名</em></li>
+        </ol>
+      </div>
+      <img class="stop__still" src="/img/places/awards.webp" width="960" height="720" loading="lazy" decoding="async" alt="沿著海岸排開的石燈籠，一盞一盞亮著">
+    </section>
+
+    <section class="stop" id="about" data-stop="about" aria-labelledby="about-title">
+      <div class="stop__text">
+        <h2 id="about-title">關於我</h2>
+        <div class="about">
+          <img class="about__photo" src="/img/joey.webp" width="320" height="320" loading="lazy" decoding="async" alt="J03Y 穿著學士服站在海邊，看向旁邊">
+          <p>我是 J03Y，在臺科大讀資訊安全科技與管理碩士班，在整合數位服務實驗室做研究。</p>
+        </div>
+        <p>大學在澎湖讀資訊工程，所以這座島長得像澎湖。</p>
+        <p class="actions"><a class="btn" href="/about/">看完整介紹</a></p>
+      </div>
+      <img class="stop__still" src="/img/places/about.webp" width="960" height="720" loading="lazy" decoding="async" alt="紅瓦、藍色門窗的咾咕石老房子，院子裡開著天人菊">
+    </section>
+
+    <section class="stop stop--contact" id="contact" data-stop="contact" aria-labelledby="contact-title">
+      <div class="stop__text">
+        <h2 id="contact-title">坐下來聊聊</h2>
+        <p>文章有寫錯的地方，或有想討論的，都可以找我。</p>
+        <p class="actions">
+          <a class="btn" href="mailto:{{ site.email }}">寄信給我</a>
+          <a class="link" href="https://github.com/Youjia0706" target="_blank" rel="noopener noreferrer">GitHub<span class="sr">（另開新分頁）</span></a>
+          <a class="link" href="https://www.instagram.com/jiayou_0706/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr">（另開新分頁）</span></a>
+          <a class="link" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">YouTube<span class="sr">（另開新分頁）</span></a>
+        </p>
+        <p><a class="link" href="#top">回到島上</a></p>
+      </div>
+      <img class="stop__still" src="/img/places/contact.webp" width="960" height="720" loading="lazy" decoding="async" alt="伸到海上的木碼頭，穿學士服的人和刺蝟一起看海">
+    </section>
+  </main>
+
+  {% include foot.html %}
+
+  <!-- 地圖模式的標籤，由 main.js 擺到 3D 畫面上的位置 -->
+  <div class="map" data-map hidden>
+    <p class="plate map__hint">拖曳可以轉動小島，點名字就走過去</p>
+    <div class="map__labels" data-map-labels></div>
+    <button class="btn map__close" type="button" data-map-close>關閉地圖</button>
+  </div>
+</body>
+</html>
