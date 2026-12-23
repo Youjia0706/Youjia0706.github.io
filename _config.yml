@@ -1,0 +1,18 @@
+# 網站設定。GitHub Pages 會自動用 Jekyll 產生網頁，不用在自己電腦上安裝任何東西。
+title: J03Y's blog
+description: 這都是可以討論的
+url: https://youjia0706.github.io
+email: m11309302@mail.ntust.edu.tw
+timezone: Asia/Taipei
+
+# 文章網址：/年/月/日/檔名/（跟以前一樣，舊連結不會壞）
+permalink: /:year/:month/:day/:title/
+
+defaults:
+  - scope: { type: posts }
+    values: { layout: post }
+
+plugins:
+  - jekyll-redirect-from
+
+exclude: [README.md, tools]

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant-TW" class="no-js" data-light="day" data-season="spring">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  {% include bar.html %}
+  <main id="main">
+    <header class="cover">
+      <div class="column">
+        <h1>{{ page.title | escape }}</h1>
+        <p>{{ page.description | escape }}</p>
+      </div>
+    </header>
+    <article class="sheet">
+      <div class="column prose">
+        {{ content }}
+      </div>
+    </article>
+  </main>
+  {% include foot.html %}
+</body>
+</html>

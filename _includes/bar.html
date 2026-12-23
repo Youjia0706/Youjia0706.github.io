@@ -1,0 +1,31 @@
+<a class="skip" href="#main">跳到主要內容</a>
+  <header class="bar">
+    <a class="plate bar__home" href="/#top">
+      <svg class="bar__hog" viewBox="0 0 14 10" width="42" height="30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#e3cfae" d="M4 0h1v1h-1zM6 0h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM1 2h1v1h-1zM9 2h2v1h-2zM0 3h1v1h-1zM0 5h1v1h-1z"/><path fill="#6d4c3d" d="M3 1h2v1h-2zM6 1h1v1h-1zM2 2h2v1h-2zM5 2h4v1h-4zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h4v1h-4zM1 4h3v1h-3zM5 4h4v1h-4zM1 5h6v1h-6zM0 6h2v1h-2zM3 6h5v1h-5zM1 7h7v1h-7z"/><path fill="#543a30" d="M4 2h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM4 4h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1z"/><path fill="#f5e3c8" d="M9 4h3v1h-3zM8 5h2v1h-2zM11 5h2v1h-2zM8 6h5v1h-5zM8 7h1v1h-1zM10 7h3v1h-3zM2 8h10v1h-10z"/><path fill="#201d26" d="M10 5h1v1h-1z"/><path fill="#201d26" d="M13 6h1v1h-1z"/><path fill="#f0988f" d="M9 7h1v1h-1z"/><path fill="#e2a48f" d="M2 9h2v1h-2zM8 9h2v1h-2z"/></svg>
+      <span>J03Y</span>
+    </a>
+    <nav class="plate bar__nav" aria-label="主要導覽">
+      <a href="/#uv" data-spy="uv git reverse fabric camp">逛小島</a>
+      <a href="/#posts" data-spy="posts">文章</a>
+      <a href="/#work" data-spy="work awards">經歷</a>
+      <a href="/#about" data-spy="about contact">關於</a>
+      <a href="https://github.com/Youjia0706" target="_blank" rel="noopener noreferrer">GitHub<span class="sr">（另開新分頁）</span></a>
+    </nav>
+    <div class="bar__tools">
+      {% if page.island %}<button class="plate bar__btn needs-3d" type="button" data-map-open>地圖</button>
+      <button class="plate bar__btn bar__clock" type="button" popovertarget="sky-panel" aria-label="調整島上的時間和季節">
+        <span class="px" data-clock-time>--:--</span><span data-clock-season></span>
+      </button>
+      {% endif %}<button class="plate bar__btn bar__menu" type="button" popovertarget="menu">選單</button>
+    </div>
+  </header>
+
+  <div class="plate menu" id="menu" popover>
+    <nav aria-label="選單">
+      <a href="/#uv">逛小島</a>
+      <a href="/#posts">文章</a>
+      <a href="/#work">經歷</a>
+      <a href="/#about">關於</a>
+      <a href="https://github.com/Youjia0706" target="_blank" rel="noopener noreferrer">GitHub<span class="sr">（另開新分頁）</span></a>
+    </nav>
+  </div>
